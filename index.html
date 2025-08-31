@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice to Text Converter</title>
+    <style>
+        body{
+            font-family:  aerial, san-serif;
+            text-align: centre;
+            margin-top: 60px;
+        }
+        button{
+            padding: 20px 20px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background : #2ecc71;
+            colour: green;
+        }
+        #output{
+            margin-top: 40px;
+            font-size: 20px;
+            padding: 20px;
+            border: 4px solid #2ecc71;
+            border-radius: 15px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Voice to Text Converter</h1>
+    <button onclick = "startRecognition()">Start Speaking</button>
+    <div id = "output" >Your speech will appear here</div>
+    <script>
+  function startRecognition() {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      alert("Speech Recognition not supported. Please use Chrome.");
+      return;
+    }
+
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = "en-IN"; // English + Hindi dono detect karega
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 1;
+
+    const output = document.getElementById("output");
+    output.innerText = "🎙 Listening...";
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+      let transcript = "";
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript + " ";
+      }
+      output.innerText = transcript;
+      console.log("Transcript:", transcript);
+    };
+
+    recognition.onerror = function(event) {
+      output.innerText = "Error: " + event.error;
+      console.error("Error:", event.error);
+    };
+
+    recognition.onend = function() {
+      console.log("Stopped Listening");
+    };
+  }
+</script>
+</body>
+</html>
